@@ -60,7 +60,7 @@ SELECT
 FROM yearly_stats
 ORDER BY meeting_year;
 
---- Which countries request recorded votes the most?
+--- Which countries request recorded votes the most often?
 SELECT
     request_by,
     COUNT(DISTINCT decision_id) AS n_requested_votes,
