@@ -76,3 +76,40 @@ SELECT
     duration_days
 FROM unique_sessions
 ORDER BY duration_days DESC;
+
+--- Where do most meetings take place?
+SELECT
+    meeting_location,
+	COUNT(DISTINCT meeting_record_id) AS n_meetings
+FROM all_votes_rs077
+GROUP BY meeting_location
+ORDER BY n_meetings DESC;
+
+--- How many votes are there per meeting?
+SELECT
+    meeting_record_id,
+    meeting_date,
+    (TO_DATE(end_date, 'DD.MM.YYYY') - TO_DATE(start_date, 'DD.MM.YYYY')) AS duration_days,
+    COUNT(*) AS n_votes
+FROM all_votes_rs077
+GROUP BY
+    meeting_record_id,
+    meeting_date,
+    start_date,
+    end_date;
+
+--- How many votes are there per session?
+SELECT
+    session_id,
+    session_type,
+	start_date,
+	end_date,
+    (TO_DATE(end_date, 'DD.MM.YYYY') - TO_DATE(start_date, 'DD.MM.YYYY')) AS duration_days,
+    COUNT(*) AS n_votes
+FROM all_votes_rs077
+GROUP BY
+    session_id,
+    session_type,
+    start_date,
+    end_date
+ORDER BY n_votes DESC;
