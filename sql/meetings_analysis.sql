@@ -113,3 +113,19 @@ GROUP BY
     start_date,
     end_date
 ORDER BY n_votes DESC;
+
+--- How many meetings are there per session?
+SELECT
+    session_id,
+    session_type,
+	start_date,
+	end_date,
+    (TO_DATE(end_date, 'DD.MM.YYYY') - TO_DATE(start_date, 'DD.MM.YYYY')) AS duration_days,
+    COUNT(DISTINCT meeting_record_id) AS n_meetings_per_session
+FROM all_votes_rs077
+GROUP BY
+    session_id,
+    session_type,
+    start_date,
+    end_date
+ORDER BY n_meetings_per_session DESC;
