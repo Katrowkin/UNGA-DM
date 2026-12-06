@@ -1,6 +1,5 @@
-# UNGA-DM-sql
-United Nations General Assembly Decision-Making dataset (PostgreSQL)
-
+# UNGA-DM
+United Nations General Assembly Decision-Making dataset
 A personal data analytics project exploring United Nations General Assembly voting records (`All_Votes_RS-077`) using Microsoft Excel, PostgreSQL and Power BI.
 
 # Repository Structure
@@ -15,9 +14,9 @@ UNGA-DM/
 │   └── 05.cohesion_and_similarity_detailed.sql  # Pairwise and bloc comparisons
 ├── visualisations/                              # Power BI report and visuals
 │   ├── screenshots/                             # Report page screenshots
-│   │   ├── visual_voting_analysis.jpg
-│   │   ├── visual_votes_amendment.jpg
-│   │   ├── visual_meetings_and_sessions.jpg
+│   │   ├── voting_analysis.jpg
+│   │   ├── votes_amendment.jpg
+│   │   ├── meetings_and_sessions.jpg
 │   │   └── cohesion_consensus.jpg
 │   └── Visualisations_PowerBI.pbix              # Power BI file
 ├── .gitattributes                               # Git attributes configuration
